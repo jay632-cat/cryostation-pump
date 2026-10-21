@@ -36,6 +36,7 @@ def open_comm(port='COM6', reply_timeout=0.25):
     set_serial(ser)
     set_softstart_status(ser, True)
     reset_turbo_reading(ser)
+    set_pressure_units(ser)
 
     return ser
 
@@ -61,12 +62,27 @@ def get_pressure_units(ser):
     cmd_str = "02 80 31 36 33 30 03 38 37"
     ser.write(bytes.fromhex(cmd_str))
     data = ser.read(100)
+    print(data)
     data = data[-4:-3].decode('utf-8')
     match data:
         case '0': return "mBar"
         case '1': return "Pascal"
         case '2': return "Torr"
         case _: return "Get units failed."
+
+def set_pressure_units(ser):
+    # Command: 02 80 31 36 33 (window: 163) 31 (write mode) 30 30 30 30 30 32 03 38 34 (CRC)
+    print("Setting pressure units to torr...")
+    cmd_str = "028031363331303030303032033834"
+    ser.write(bytes.fromhex(cmd_str))
+    data = ser.read(100)
+    print(data)
+    # Check if the response indicates success
+    if data == b'\x02\x80\x15\x03\x38\x35':
+        success = False
+    else:
+        success = True
+    return success
 
 def get_turbo_speed(ser):
     # Command: 02 80 32 32 36 30 03 38 35
