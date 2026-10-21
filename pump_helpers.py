@@ -34,16 +34,8 @@ def open_comm(port='COM6', reply_timeout=0.25):
 
     # Set pump into serial mode
     set_serial(ser)
-    set_softstart_on(ser)
-
-    # Turn on turbo speed reading after pump stopped
-    # Command: 02 80 31 36 37 31 31 03 
-    cmd_str = "02803136373131034233"
-    cmd = bytes.fromhex(cmd_str)
-    print(cmd)
-    ser.write(cmd)
-    data = ser.read(100)
-    print(data)
+    set_softstart_status(ser, True)
+    reset_turbo_reading(ser)
 
     return ser
 
@@ -89,6 +81,23 @@ def get_turbo_speed(ser):
     speed = data.decode('utf-8')
     speed = speed.lstrip('0') or '0'  # Remove leading zeros
     return speed
+
+def reset_turbo_reading(ser):
+    # Turn on turbo speed reading after pump stopped
+    # Command: 02 80 31 36 37 31 31 03 
+    print("Turning on turbo speed reading after pump stopped...")
+    cmd_str = "02803136373131034233"
+    cmd = bytes.fromhex(cmd_str)
+    print(cmd)
+    ser.write(cmd)
+    data = ser.read(100)
+    print(data)
+    # Check if the response indicates success
+    if data == b'\x02\x80\x15\x03\x38\x35':
+        success = False
+    else:
+        success = True
+    return success
 
 def get_turbo_voltage(ser):
     # Command: 02 80 32 30 30 30 03 38 35
@@ -162,6 +171,7 @@ def reset_tipseal_life(ser):
     return success
 
 def start_pump(ser):
+    set_softstart_status(ser, True)
     # Command: 02 80 30 30 30 31 31 03 42 33
     print("Starting pump...")
     cmd_str = "02803030303131034233"
@@ -217,10 +227,14 @@ def set_serial(ser):
         success = False
     return success
 
-def set_softstart_on(ser):
+def set_softstart_status(ser, onoff):
     # Command: 02 80 31 30 30 31 31 03 42 32
-    print("Setting soft start mode...")
-    cmd_str = "02803130303131034232"
+    if onoff:
+        print("Setting soft start on...")
+        cmd_str = "02803130303131034232"
+    else:
+        print("Setting soft start off...")
+        cmd_str = "02803130303130034233"
     cmd = bytes.fromhex(cmd_str)
     print(cmd)
     ser.write(cmd)
@@ -233,10 +247,10 @@ def set_softstart_on(ser):
         success = False
     return success
 
-def set_softstart_off(ser):
-    # Command: 02 80 31 30 30 31 30 03 42 33
-    print("Setting soft start mode...")
-    cmd_str = "02803130303130034233"
+def get_softstart_status(ser):
+    # Command: 02 80 31 30 30 30 03 42 33
+    print("Getting soft start status...")
+    cmd_str = "028031303030033832"
     cmd = bytes.fromhex(cmd_str)
     print(cmd)
     ser.write(cmd)
@@ -252,11 +266,12 @@ def set_softstart_off(ser):
 def get_pump_status(ser):
     # Command: 02 80 30 30 30 30 03 38 33
     print("Getting pump status...")
-    cmd_str = "02803030303030033833"
+    cmd_str = "02803030303030034233"
     cmd = bytes.fromhex(cmd_str)
     print(cmd)
     ser.write(cmd)
     data = ser.read(100)
+    print(data)
     # Check if the response indicates success
     if data[-4:-3] == b'1':
         status = "Running"
@@ -266,9 +281,14 @@ def get_pump_status(ser):
         status = "Unknown"
     return status
 
-def calculate_crc(hex_str):
-    # Convert hex string to bytes (handles 2-char chunks automatically)
-    data = bytes.fromhex(hex_str)
+def calculate_crc(hex_string: str) -> str:
+    """Return the XOR CRC for a space-separated or contiguous hex string."""
+    # Command should start with address, not include start bit, eg: 80 31 30 30 30 03
+    if not isinstance(hex_string, str):
+        raise TypeError("hex_string must be a string")
+
+    # Convert the string to bytes; bytes.fromhex() accepts optional spaces.
+    data = bytes.fromhex(hex_string)
     
     # Initialize result with 0 (XORing with 0 is a no-op)
     result = 0
@@ -282,11 +302,8 @@ def calculate_crc(hex_str):
 # %% Test main
 if __name__ == "__main__":
     ser = open_comm()
-    set_serial(ser)
-    start_pump(ser)
     print(get_turbo_speed(ser))
     print(get_turbo_voltage(ser))
     print(get_turbo_current(ser))
     print(get_turbo_power(ser))
     close_comm(ser)
-
