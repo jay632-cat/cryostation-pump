@@ -13,7 +13,7 @@ from lakeshore import Model336
 
 def open_connection(com_port = 'COM9'):
     # Get connected instruments
-    controller = Model336(com_port=com_port)
+    controller = Model336(com_port=com_port, timeout = 10)
     print(controller.query("*IDN?"))
     set_remote_mode(controller, 2)
     return controller
