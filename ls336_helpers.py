@@ -11,9 +11,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from lakeshore import Model336
 
-def open_connection(com_port = "COM9"):
+def open_connection(com_port = 'COM9'):
     # Get connected instruments
-    controller = Model336(57600, com_port)
+    controller = Model336(com_port=com_port)
     print(controller.query("*IDN?"))
     set_remote_mode(controller, 2)
     return controller

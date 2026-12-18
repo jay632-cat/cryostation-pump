@@ -474,12 +474,7 @@ class IntegratedCryoGUI(tk.Tk):
         try:
             com_port = self.ls_com_port_var.get().strip()
             self.ls_instrument = ls336_helpers.open_connection(com_port)
-            ident = None
-            try:
-                ident = self.ls_instrument.query("*IDN?")
-            except Exception:
-                pass
-            self._ls_after_connected((ident or com_port).strip())
+            self._ls_after_connected(com_port)
         except Exception as exc:
             self.ls_instrument = None
             if not silent:
