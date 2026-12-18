@@ -1,0 +1,359 @@
+;/*++
+;
+;Module Name:
+;
+;    LSCIVCP.INF
+;
+;    Copyright 2018, Silicon Laboratories Inc.
+;
+;Abstract:
+;    Installation INF for Silicon Labs CP210x device
+;
+;--*/
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Ports
+ClassGuid={4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+DriverVer = 05/09/2024,17.22.33.742
+CatalogFile = lscivcp.cat
+PnpLockDown=1
+
+; ================= Device section =====================
+
+[Manufacturer]
+%ManufacturerName%=SiLabsModelsSection, NTamd64.10, NTarm.10, NTarm64.10, NTx86.10
+
+; "Architecture must be specified in INF Models sections names" -- meaning lots of
+; cut'n'paste duplication in these next four per-Architecture ModelsSections
+;Models section for installation of x64 driver on Windows 10 and above
+[SiLabsModelsSection.NTamd64.10]
+%USB\VID_1FB9&PID_0100.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0100
+%USB\VID_1FB9&PID_0101.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0101
+%USB\VID_1FB9&PID_0102.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0102
+%USB\VID_1FB9&PID_0103.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0103
+%USB\VID_1FB9&PID_0104.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0104
+%USB\VID_1FB9&PID_0105.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0105
+%USB\VID_1FB9&PID_0106.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0106
+%USB\VID_1FB9&PID_0107.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0107
+%USB\VID_1FB9&PID_0108.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0108
+%USB\VID_1FB9&PID_0200.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0200
+%USB\VID_1FB9&PID_0201.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0201
+%USB\VID_1FB9&PID_0202.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0202
+%USB\VID_1FB9&PID_0203.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0203
+%USB\VID_1FB9&PID_0204.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0204
+%USB\VID_1FB9&PID_0205.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0205
+%USB\VID_1FB9&PID_0206.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0206
+%USB\VID_1FB9&PID_0207.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0207
+%USB\VID_1FB9&PID_0208.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0208
+%USB\VID_1FB9&PID_0209.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0209
+%USB\VID_1FB9&PID_020A.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_020A
+%USB\VID_1FB9&PID_0300.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0300
+%USB\VID_1FB9&PID_0301.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0301
+%USB\VID_1FB9&PID_0302.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0302
+%USB\VID_1FB9&PID_0303.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0303
+%USB\VID_1FB9&PID_0304.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0304
+%USB\VID_1FB9&PID_0305.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0305
+%USB\VID_1FB9&PID_0306.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0306
+%USB\VID_1FB9&PID_0307.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0307
+%USB\VID_1FB9&PID_0308.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0308
+%USB\VID_1FB9&PID_0400.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0400
+%USB\VID_1FB9&PID_0401.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0401
+%USB\VID_1FB9&PID_0402.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0402
+%USB\VID_1FB9&PID_0403.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0403
+%USB\VID_1FB9&PID_0404.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0404
+%USB\VID_1FB9&PID_0405.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0405
+%USB\VID_1FB9&PID_0406.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0406
+%USB\VID_1FB9&PID_0600.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0600
+%USB\VID_1FB9&PID_0601.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0601
+%USB\VID_1FB9&PID_0602.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0602
+%USB\VID_1FB9&PID_0603.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0603
+%USB\VID_1FB9&PID_0604.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0604
+%USB\VID_1FB9&PID_0605.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0605
+%USB\VID_1FB9&PID_0606.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0606
+%USB\VID_1FB9&PID_0700.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0700
+%USB\VID_1FB9&PID_0701.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0701
+%USB\VID_1FB9&PID_0702.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0702
+%USB\VID_1FB9&PID_0703.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0703
+%USB\VID_1FB9&PID_0704.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0704
+%USB\VID_1FB9&PID_0705.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0705
+
+;Models section for installation of ARM (32-bit) driver on Windows 10 and above
+[SiLabsModelsSection.NTarm.10]
+%USB\VID_1FB9&PID_0100.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0100
+%USB\VID_1FB9&PID_0101.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0101
+%USB\VID_1FB9&PID_0102.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0102
+%USB\VID_1FB9&PID_0103.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0103
+%USB\VID_1FB9&PID_0104.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0104
+%USB\VID_1FB9&PID_0105.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0105
+%USB\VID_1FB9&PID_0106.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0106
+%USB\VID_1FB9&PID_0107.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0107
+%USB\VID_1FB9&PID_0108.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0108
+%USB\VID_1FB9&PID_0200.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0200
+%USB\VID_1FB9&PID_0201.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0201
+%USB\VID_1FB9&PID_0202.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0202
+%USB\VID_1FB9&PID_0203.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0203
+%USB\VID_1FB9&PID_0204.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0204
+%USB\VID_1FB9&PID_0205.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0205
+%USB\VID_1FB9&PID_0206.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0206
+%USB\VID_1FB9&PID_0207.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0207
+%USB\VID_1FB9&PID_0208.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0208
+%USB\VID_1FB9&PID_0209.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0209
+%USB\VID_1FB9&PID_020A.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_020A
+%USB\VID_1FB9&PID_0300.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0300
+%USB\VID_1FB9&PID_0301.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0301
+%USB\VID_1FB9&PID_0302.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0302
+%USB\VID_1FB9&PID_0303.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0303
+%USB\VID_1FB9&PID_0304.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0304
+%USB\VID_1FB9&PID_0305.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0305
+%USB\VID_1FB9&PID_0306.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0306
+%USB\VID_1FB9&PID_0307.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0307
+%USB\VID_1FB9&PID_0308.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0308
+%USB\VID_1FB9&PID_0400.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0400
+%USB\VID_1FB9&PID_0401.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0401
+%USB\VID_1FB9&PID_0402.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0402
+%USB\VID_1FB9&PID_0403.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0403
+%USB\VID_1FB9&PID_0404.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0404
+%USB\VID_1FB9&PID_0405.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0405
+%USB\VID_1FB9&PID_0406.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0406
+%USB\VID_1FB9&PID_0600.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0600
+%USB\VID_1FB9&PID_0601.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0601
+%USB\VID_1FB9&PID_0602.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0602
+%USB\VID_1FB9&PID_0603.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0603
+%USB\VID_1FB9&PID_0604.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0604
+%USB\VID_1FB9&PID_0605.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0605
+%USB\VID_1FB9&PID_0606.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0606
+%USB\VID_1FB9&PID_0700.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0700
+%USB\VID_1FB9&PID_0701.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0701
+%USB\VID_1FB9&PID_0702.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0702
+%USB\VID_1FB9&PID_0703.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0703
+%USB\VID_1FB9&PID_0704.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0704
+%USB\VID_1FB9&PID_0705.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0705
+
+;Models section for installation of ARM (64-bit) driver on Windows 10 and above
+[SiLabsModelsSection.NTarm64.10]
+%USB\VID_1FB9&PID_0100.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0100
+%USB\VID_1FB9&PID_0101.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0101
+%USB\VID_1FB9&PID_0102.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0102
+%USB\VID_1FB9&PID_0103.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0103
+%USB\VID_1FB9&PID_0104.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0104
+%USB\VID_1FB9&PID_0105.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0105
+%USB\VID_1FB9&PID_0106.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0106
+%USB\VID_1FB9&PID_0107.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0107
+%USB\VID_1FB9&PID_0108.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0108
+%USB\VID_1FB9&PID_0200.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0200
+%USB\VID_1FB9&PID_0201.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0201
+%USB\VID_1FB9&PID_0202.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0202
+%USB\VID_1FB9&PID_0203.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0203
+%USB\VID_1FB9&PID_0204.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0204
+%USB\VID_1FB9&PID_0205.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0205
+%USB\VID_1FB9&PID_0206.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0206
+%USB\VID_1FB9&PID_0207.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0207
+%USB\VID_1FB9&PID_0208.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0208
+%USB\VID_1FB9&PID_0209.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0209
+%USB\VID_1FB9&PID_020A.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_020A
+%USB\VID_1FB9&PID_0300.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0300
+%USB\VID_1FB9&PID_0301.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0301
+%USB\VID_1FB9&PID_0302.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0302
+%USB\VID_1FB9&PID_0303.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0303
+%USB\VID_1FB9&PID_0304.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0304
+%USB\VID_1FB9&PID_0305.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0305
+%USB\VID_1FB9&PID_0306.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0306
+%USB\VID_1FB9&PID_0307.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0307
+%USB\VID_1FB9&PID_0308.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0308
+%USB\VID_1FB9&PID_0400.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0400
+%USB\VID_1FB9&PID_0401.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0401
+%USB\VID_1FB9&PID_0402.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0402
+%USB\VID_1FB9&PID_0403.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0403
+%USB\VID_1FB9&PID_0404.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0404
+%USB\VID_1FB9&PID_0405.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0405
+%USB\VID_1FB9&PID_0406.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0406
+%USB\VID_1FB9&PID_0600.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0600
+%USB\VID_1FB9&PID_0601.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0601
+%USB\VID_1FB9&PID_0602.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0602
+%USB\VID_1FB9&PID_0603.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0603
+%USB\VID_1FB9&PID_0604.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0604
+%USB\VID_1FB9&PID_0605.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0605
+%USB\VID_1FB9&PID_0606.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0606
+%USB\VID_1FB9&PID_0700.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0700
+%USB\VID_1FB9&PID_0701.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0701
+%USB\VID_1FB9&PID_0702.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0702
+%USB\VID_1FB9&PID_0703.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0703
+%USB\VID_1FB9&PID_0704.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0704
+%USB\VID_1FB9&PID_0705.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0705
+
+;Models section for installation of x86 driver on Windows 10 and above
+[SiLabsModelsSection.NTx86.10]
+%USB\VID_1FB9&PID_0100.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0100
+%USB\VID_1FB9&PID_0101.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0101
+%USB\VID_1FB9&PID_0102.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0102
+%USB\VID_1FB9&PID_0103.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0103
+%USB\VID_1FB9&PID_0104.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0104
+%USB\VID_1FB9&PID_0105.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0105
+%USB\VID_1FB9&PID_0106.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0106
+%USB\VID_1FB9&PID_0107.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0107
+%USB\VID_1FB9&PID_0108.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0108
+%USB\VID_1FB9&PID_0200.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0200
+%USB\VID_1FB9&PID_0201.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0201
+%USB\VID_1FB9&PID_0202.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0202
+%USB\VID_1FB9&PID_0203.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0203
+%USB\VID_1FB9&PID_0204.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0204
+%USB\VID_1FB9&PID_0205.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0205
+%USB\VID_1FB9&PID_0206.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0206
+%USB\VID_1FB9&PID_0207.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0207
+%USB\VID_1FB9&PID_0208.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0208
+%USB\VID_1FB9&PID_0209.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0209
+%USB\VID_1FB9&PID_020A.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_020A
+%USB\VID_1FB9&PID_0300.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0300
+%USB\VID_1FB9&PID_0301.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0301
+%USB\VID_1FB9&PID_0302.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0302
+%USB\VID_1FB9&PID_0303.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0303
+%USB\VID_1FB9&PID_0304.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0304
+%USB\VID_1FB9&PID_0305.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0305
+%USB\VID_1FB9&PID_0306.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0306
+%USB\VID_1FB9&PID_0307.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0307
+%USB\VID_1FB9&PID_0308.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0308
+%USB\VID_1FB9&PID_0400.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0400
+%USB\VID_1FB9&PID_0401.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0401
+%USB\VID_1FB9&PID_0402.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0402
+%USB\VID_1FB9&PID_0403.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0403
+%USB\VID_1FB9&PID_0404.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0404
+%USB\VID_1FB9&PID_0405.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0405
+%USB\VID_1FB9&PID_0406.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0406
+%USB\VID_1FB9&PID_0600.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0600
+%USB\VID_1FB9&PID_0601.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0601
+%USB\VID_1FB9&PID_0602.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0602
+%USB\VID_1FB9&PID_0603.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0603
+%USB\VID_1FB9&PID_0604.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0604
+%USB\VID_1FB9&PID_0605.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0605
+%USB\VID_1FB9&PID_0606.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0606
+%USB\VID_1FB9&PID_0700.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0700
+%USB\VID_1FB9&PID_0701.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0701
+%USB\VID_1FB9&PID_0702.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0702
+%USB\VID_1FB9&PID_0703.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0703
+%USB\VID_1FB9&PID_0704.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0704
+%USB\VID_1FB9&PID_0705.DeviceDesc%=SiLabsDDInstallSection, USB\VID_1FB9&PID_0705
+
+;DDInstall section
+[SiLabsDDInstallSection]
+AddReg=silabser.AddReg
+CopyFiles=Silabser_CopyFiles_FileListSection
+FeatureScore=0x40
+
+
+;DDInstall.Services section
+[SiLabsDDInstallSection.Services]
+AddService = silabser,0x00000002,silabser.AddService
+
+
+[silabser.AddService]
+DisplayName    = %silabser.SvcDesc%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %12%\silabser.sys
+
+; common registry entries 
+[silabser.AddReg]
+HKR,,NTMPDriver,,silabser.sys
+HKR,,RateLimitPurgeMS, 0x10001, 0x64, 0x00, 0x00, 0x00
+HKR,,OverrideDefaultPortSettings, 0x10001, 01,00,00,00
+HKR,,InitialBaudRate, 0x10001, 00,C2,01,00		;115200 initial baud rate
+HKR,,InitialLineControl,, "8N1"				;8-bits, No parity, 1 stop bit
+HKR,,PortSubClass,1,01
+HKR,,EnumPropPages32,,"MsPorts.dll,SerialPortPropPageProvider"
+
+;DDInstall.HW section
+[SiLabsDDInstallSection.HW]
+AddReg=SiLabsDDInstallSection.HW.AddReg
+
+
+[SiLabsDDInstallSection.HW.AddReg]
+HKR,,"SelectiveSuspendTimeout",0x00010001,10000
+HKR,,"DisableHwAccessInModemStatusIoctls",0x00010001,1
+; Attention! The EnablePowerManagewment value is no longer supported.
+; To disable Selective Suspend, uncomment the following line:
+HKR,,"DisableS0Idle",0x00010001,1
+
+
+[Silabser_CopyFiles_FileListSection]
+silabser.sys
+
+[SourceDisksNames]
+1=%Disk_Description%,"lscivcp.cat"
+
+[SourceDisksFiles.amd64]
+silabser.sys = 1,\x64
+[SourceDisksFiles.arm]
+silabser.sys = 1,\arm
+[SourceDisksFiles.arm64]
+silabser.sys = 1,\arm64
+[SourceDisksFiles.x86]
+silabser.sys = 1,\x86
+
+
+[DestinationDirs]
+Silabser_CopyFiles_FileListSection = 12 ; 13 = Driver package's Driver Store directory (%WINDIR%\System32\DriverStore\FileRepository); 12 = Drivers directory (%SystemRoot%\system32\drivers)) (make sure "ServiceBinary  =" matches usage of 12 vs. 13)
+
+
+;---------------------------------------------------------------;
+
+[Strings]
+
+Provider="Lake Shore Cryotronics, Inc."
+MfgName="Lake Shore Cryotronics, Inc."
+Disk_Description="Lake Shore VCP Installation Disk"
+USB\VID_1FB9&PID_0100.DeviceDesc="Lake Shore Model 121 Current Source"
+USB\VID_1FB9&PID_0101.DeviceDesc="Lake Shore Current Source"
+USB\VID_1FB9&PID_0102.DeviceDesc="Lake Shore Current Source"
+USB\VID_1FB9&PID_0103.DeviceDesc="Lake Shore MeasureReady 155"
+USB\VID_1FB9&PID_0104.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0105.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0106.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0107.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0108.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0200.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0201.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0202.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0203.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0204.DeviceDesc="Lake Shore Model 224 Temperature Monitor"
+USB\VID_1FB9&PID_0205.DeviceDesc="Lake Shore Model 240 Temperature Module"
+USB\VID_1FB9&PID_0206.DeviceDesc="Lake Shore Model 251 Temperature Module"
+USB\VID_1FB9&PID_0207.DeviceDesc="Lake Shore Model 252 Temperature Module"
+USB\VID_1FB9&PID_0208.DeviceDesc="Lake Shore Model 254 Temperature Module"
+USB\VID_1FB9&PID_0209.DeviceDesc="Lake Shore Model 258 Temperature Module"
+USB\VID_1FB9&PID_020A.DeviceDesc="Lake Shore Model 259 Temperature Module"
+USB\VID_1FB9&PID_0300.DeviceDesc="Lake Shore Model 335 Temperature Controller"
+USB\VID_1FB9&PID_0301.DeviceDesc="Lake Shore Model 336 Temperature Controller"
+USB\VID_1FB9&PID_0302.DeviceDesc="Lake Shore Model 350 Temperature Controller"
+USB\VID_1FB9&PID_0303.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0304.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0305.DeviceDesc="Lake Shore Model 372 AC Bridge & Temperature Controller"
+USB\VID_1FB9&PID_0306.DeviceDesc="Lake Shore X336-A1 Temperature Controller"
+USB\VID_1FB9&PID_0307.DeviceDesc="Lake Shore Model 346 Temperature Controller"
+USB\VID_1FB9&PID_0308.DeviceDesc="Lake Shore Model 374 Temperature Controller"
+USB\VID_1FB9&PID_0400.DeviceDesc="Lake Shore Model 411 Handheld Gaussmeter"
+USB\VID_1FB9&PID_0401.DeviceDesc="Lake Shore Model 425 Gaussmeter"
+USB\VID_1FB9&PID_0402.DeviceDesc="Lake Shore Model 455A DSP Gaussmeter"
+USB\VID_1FB9&PID_0403.DeviceDesc="Lake Shore Model 475A DSP Gaussmeter"
+USB\VID_1FB9&PID_0404.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0405.DeviceDesc="Lake Shore F41 Teslameter"
+USB\VID_1FB9&PID_0406.DeviceDesc="Lake Shore F71 Teslameter"
+USB\VID_1FB9&PID_0600.DeviceDesc="Lake Shore Model 625A Superconducting MPS"
+USB\VID_1FB9&PID_0601.DeviceDesc="Lake Shore Model 643 Magnet Power Supply"
+USB\VID_1FB9&PID_0602.DeviceDesc="Lake Shore Model 648 Magnet Power Supply"
+USB\VID_1FB9&PID_0603.DeviceDesc="Lake Shore Superconducting MPS"
+USB\VID_1FB9&PID_0604.DeviceDesc="Lake Shore Magnet Power Supply"
+USB\VID_1FB9&PID_0605.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0606.DeviceDesc="Lake Shore Instrument"
+USB\VID_1FB9&PID_0700.DeviceDesc="Lake Shore Model 737 AGM/VSM Controller"
+USB\VID_1FB9&PID_0701.DeviceDesc="Lake Shore Model 776 Hall Matrix"
+USB\VID_1FB9&PID_0702.DeviceDesc="Lake Shore Model 705 Gas Handler"
+USB\VID_1FB9&PID_0703.DeviceDesc="Lake Shore Gen2 VSM Head"
+USB\VID_1FB9&PID_0704.DeviceDesc="Lake Shore MeasureReady M81"
+USB\VID_1FB9&PID_0705.DeviceDesc="Lake Shore MeasureReady M91"
+silabser.SvcDesc="Lake Shore VCP Driver"
+silabenm.SvcDesc="Lake Shore Serial Port Enumerator Driver"
+PortsClassName = "Ports (COM & LPT)"
+ManufacturerName = "Lake Shore Cryotronics, Inc."

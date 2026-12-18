@@ -5,6 +5,7 @@ import sys
 import re
 import keyboard
 from datetime import datetime
+import lakeshore
 
 def open_comm(port='COM6', reply_timeout=0.25):
     """Opens an RS-232 connection to pump"""

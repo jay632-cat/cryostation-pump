@@ -31,13 +31,6 @@ except Exception:
     HAS_LS_HELPERS = False
 
 try:
-    import pyvisa  # type: ignore
-    HAS_PYVISA = True
-except Exception:
-    pyvisa = None
-    HAS_PYVISA = False
-
-try:
     from pump_helpers import (
         open_comm,
         close_comm,
@@ -247,9 +240,9 @@ class IntegratedCryoGUI(tk.Tk):
         conn_box.pack(fill="x")
         conn_box.columnconfigure(1, weight=1)
 
-        ttk.Label(conn_box, text="Resource:").grid(row=0, column=0, sticky="w")
-        self.ls_resource_var = tk.StringVar(value="GPIB0::12::INSTR")
-        ttk.Entry(conn_box, textvariable=self.ls_resource_var).grid(row=0, column=1, sticky="ew", padx=(6, 6))
+        ttk.Label(conn_box, text="COM port:").grid(row=0, column=0, sticky="w")
+        self.ls_com_port_var = tk.StringVar(value="COM9")
+        ttk.Entry(conn_box, textvariable=self.ls_com_port_var).grid(row=0, column=1, sticky="ew", padx=(6, 6))
 
         self.ls_connect_btn = ttk.Button(conn_box, text="Connect", command=self.ls_connect)
         self.ls_connect_btn.grid(row=1, column=0, pady=(6, 0), sticky="w")
@@ -473,46 +466,24 @@ class IntegratedCryoGUI(tk.Tk):
         if self._closing:
             return
 
-        if HAS_LS_HELPERS and hasattr(ls336_helpers, "open_connection"):
-            try:
-                helper_connection = ls336_helpers.open_connection()
-                if isinstance(helper_connection, tuple) and len(helper_connection) >= 2:
-                    self.ls_instrument = helper_connection[1]
-                else:
-                    self.ls_instrument = helper_connection
-
-                helper_id = None
-                try:
-                    helper_id = self.ls_instrument.query("*IDN?")
-                except Exception:
-                    pass
-                self._ls_after_connected((helper_id or "ls336_helpers").strip())
-                return
-            except Exception:
-                self.ls_instrument = None
-
-        if not HAS_PYVISA:
+        if not HAS_LS_HELPERS or not hasattr(ls336_helpers, "open_connection"):
             if not silent:
-                messagebox.showerror("Missing dependency", "pyvisa is required for direct LS336 connection.")
+                messagebox.showerror("Missing dependency", "LS336 helpers are required for serial connection.")
             return
 
         try:
-            rm = pyvisa.ResourceManager()
-            inst = rm.open_resource(self.ls_resource_var.get().strip())
-            inst.write_termination = "\n"
-            inst.read_termination = "\n"
-            inst.timeout = 3000
+            com_port = self.ls_com_port_var.get().strip()
+            self.ls_instrument = ls336_helpers.open_connection(com_port)
             ident = None
             try:
-                ident = inst.query("*IDN?")
+                ident = self.ls_instrument.query("*IDN?")
             except Exception:
                 pass
-            self.ls_instrument = inst
-            self._ls_after_connected((ident or self.ls_resource_var.get().strip()).strip())
+            self._ls_after_connected((ident or com_port).strip())
         except Exception as exc:
             self.ls_instrument = None
             if not silent:
-                messagebox.showerror("Connection error", f"Failed to open LS336 resource:\n{exc}")
+                messagebox.showerror("Connection error", f"Failed to connect to LS336 on {self.ls_com_port_var.get().strip()}:\n{exc}")
 
     def _ls_after_connected(self, ident):
         self.ls_conn_status_var.set(f"Connected ({ident})")

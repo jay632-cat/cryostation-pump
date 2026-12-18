@@ -9,17 +9,14 @@ import numpy as np
 import time
 import pandas as pd
 import matplotlib.pyplot as plt
+from lakeshore import Model336
 
-def open_connection():
+def open_connection(com_port = "COM9"):
     # Get connected instruments
-    rm = pyvisa.ResourceManager()
-    print(rm.list_resources())
-
-    # Open connection to Lakeshore 335 temperature controller
-    # If there is a connection error, check that the instruments are connected in NI MAX and that the GPIB addresses are correct
-    ls336  = rm.open_resource("GPIB0::12::INSTR")
-    print(ls336.query("*IDN?"))
-    return (rm, ls336)
+    controller = Model336(57600, com_port)
+    print(controller.query("*IDN?"))
+    set_remote_mode(controller, 2)
+    return controller
 
 def close_connection(ls336):
     ls336.close()
